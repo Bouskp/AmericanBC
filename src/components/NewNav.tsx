@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu } from 'lucide-react'
+import { Menu, Search } from 'lucide-react'
 import logo from '../images/logo.png'
 import { Button } from '@/components/ui/button'
 import { CartSheet } from '@/components/CartSheet'
@@ -23,6 +23,7 @@ import {
   SheetTitle,
   SheetClose,
 } from '@/components/ui/sheet'
+import { SearchSheet } from './searchSheet'
 
 function Logo() {
   return (
@@ -81,7 +82,7 @@ export function Navbar({ categories }: { categories: any[] }) {
                 </SheetHeader>
                 <nav className='flex flex-col gap-4 mt-8'>
                   {mainLinks.map((link) => (
-                    <SheetClose asChild>
+                    <SheetClose asChild key={link.href}>
                       <Link
                         key={link.href}
                         href={link.href}
@@ -118,6 +119,7 @@ export function Navbar({ categories }: { categories: any[] }) {
 
           {/* Actions Droite */}
           <div className='flex items-center gap-2'>
+            <SearchSheet />
             <CartSheet />
           </div>
         </div>

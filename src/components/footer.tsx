@@ -169,6 +169,12 @@ export default function Footer() {
                 >
                   +225 27 22 24 32 07
                 </a>
+                <a
+                  href='tel:+2250170083204'
+                  className='text-black transition-colors'
+                >
+                  +225 01 70 083 204
+                </a>
               </div>
             </li>
             <li className='flex items-start gap-2'>
