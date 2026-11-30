@@ -117,9 +117,12 @@ export default async function ProductPage({
         </div>
         <button
           type='button'
-          className='h-11 flex-1 max-w-[220px] rounded-full bg-brand-red-dark text-sm font-medium uppercase tracking-[0.06em] text-[#FAF7F2]'
+          disabled={!product.stock_status || product.stock_status !== 'instock'}
+          className='h-11 flex-1 max-w-[220px] rounded-full bg-brand-red-dark text-sm font-medium uppercase tracking-[0.06em] text-[#FAF7F2] transition disabled:cursor-not-allowed disabled:bg-brand-red-dark/20 disabled:brand-red-dark/50'
         >
-          Ajouter au panier
+          {product.stock_status === 'instock'
+            ? 'Ajouter au panier'
+            : 'Rupture de stock'}
         </button>
       </div>
     </div>

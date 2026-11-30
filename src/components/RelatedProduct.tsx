@@ -15,6 +15,8 @@ type RelatedProduct = {
   average_rating?: string
   rating_count?: number
   images?: { src: string }[]
+  instock?: boolean
+  stock_status?: 'instock' | 'outofstock' | 'onbackorder'
 }
 
 function RelatedProductCard({ product }: { product: RelatedProduct }) {
@@ -114,6 +116,7 @@ export function RelatedProducts({ products }: { products: RelatedProduct[] }) {
               price={product.price ?? '0'}
               slug={product.slug}
               imageUrl={product.images?.[0]?.src ?? ''}
+              inStock={product.stock_status === 'instock'}
             />
           ))}
         </div>

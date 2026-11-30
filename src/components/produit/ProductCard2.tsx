@@ -100,7 +100,7 @@ export function ProductCard2({
         {/* Prix et bouton d'action mobile */}
         <div className='flex items-center justify-between mt-1 py-2'>
           <div
-            className={`font-sans text-sm md:text-base font-medium ${
+            className={`font-sans text-xs md:text-base font-bold ${
               inStock ? 'text-brand-red-dark' : 'text-gray-400'
             }`}
           >
@@ -115,9 +115,9 @@ export function ProductCard2({
             className='md:hidden h-7 w-7 flex items-center justify-center border border-gray-200 rounded-none text-black active:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed'
           >
             {inStock ? (
-              <ShoppingCart className='h-3.5 w-3.5' />
+              <ShoppingCart className='h-4 w-4' strokeWidth={2.5} />
             ) : (
-              <Ban className='h-3.5 w-3.5' />
+              <Ban className='h-4 w-4' />
             )}
           </button>
         </div>

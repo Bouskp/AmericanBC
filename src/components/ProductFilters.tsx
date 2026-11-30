@@ -73,7 +73,7 @@ function FilterGroup({
 }) {
   return (
     <div>
-      <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.12em] text-secondary'>
+      <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.12em] text-white'>
         {title}
       </h3>
 
@@ -121,7 +121,7 @@ function FilterButton({
         'group flex w-full items-center gap-3 rounded-lg border-l-4 px-3 py-2.5 text-left text-sm transition-colors',
         active
           ? 'border-brand-red bg-brand-red/10 font-semibold text-brand-red'
-          : 'border-transparent text-primary hover:bg-black/5',
+          : 'border-transparent text-white',
       )}
     >
       {/* Pastille : coche rouge si sélectionné, cercle vide sinon */}
@@ -131,7 +131,7 @@ function FilterButton({
           'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
           active
             ? 'border-brand-red bg-brand-red text-white'
-            : 'border-gray-300 group-hover:border-brand-red/60',
+            : 'border-white/50 bg-transparent text-transparent group-hover:border-white/70',
         )}
       >
         {active && <Check className='h-3 w-3' strokeWidth={3} />}
@@ -143,7 +143,7 @@ function FilterButton({
         <span
           className={cn(
             'rounded-full px-2 py-0.5 text-xs tabular-nums',
-            active ? 'bg-brand-red text-white' : 'bg-black/5 text-secondary',
+            active ? 'bg-brand-red text-white' : 'bg-white/20 text-white',
           )}
         >
           {count}
