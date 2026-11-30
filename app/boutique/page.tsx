@@ -13,6 +13,7 @@ import {
   getProductByCategoryPagination,
   getProductByBrandPagination,
 } from '../../types/wooCommerceApi'
+import Loading from './loading'
 
 const PER_PAGE = 30
 const BASE_PATH = '/boutique'
@@ -124,7 +125,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
           <h2 className='mb-6 border-b border-gray-200 pb-4 font-sans text-sm font-bold uppercase tracking-[0.12em] text-primary'>
             Filtrer par
           </h2>
-          <Suspense fallback={null}>
+          <Suspense fallback={<Loading />}>
             <ProductFilters categories={categories} brands={brands} />
           </Suspense>
         </aside>
@@ -137,6 +138,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
                 ...p,
                 id: p.id.toString(),
                 images: p.images.map((img) => img.src),
+                inStock: p.stock_status === 'instock',
               }))}
             />
           ) : (

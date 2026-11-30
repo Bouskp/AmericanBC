@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Star } from 'lucide-react'
 import { presenterMontant } from '@/lib/utils'
+import { ProductCard2 } from './produit/ProductCard2'
 
 type RelatedProduct = {
   id: number
@@ -106,7 +107,14 @@ export function RelatedProducts({ products }: { products: RelatedProduct[] }) {
 
         <div className='grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6'>
           {products.map((product) => (
-            <RelatedProductCard key={product.id} product={product} />
+            <ProductCard2
+              key={product.id}
+              id={product.id.toLocaleString()}
+              name={product.name}
+              price={product.price ?? '0'}
+              slug={product.slug}
+              imageUrl={product.images?.[0]?.src ?? ''}
+            />
           ))}
         </div>
       </div>

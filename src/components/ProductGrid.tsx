@@ -8,6 +8,8 @@ interface Product {
   onSale?: boolean
   oldPrice?: string
   images: string[]
+  inStock?: boolean
+  category?: string[]
 }
 
 interface ProductGridProps {
@@ -65,6 +67,7 @@ export function ProductGrid({
             slug={product.slug}
             imageUrl={product.images[0]}
             id={product.id.toString()}
+            inStock={product.inStock}
           />
         ))}
       </div>

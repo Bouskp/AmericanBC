@@ -45,6 +45,7 @@ export default async function HomePage() {
             id: product.id.toString(),
             imageAlt: product.name,
             images: product.images.map((im) => im.src),
+            inStock: product.stock_status === 'instock',
           }))}
         />
       </div>

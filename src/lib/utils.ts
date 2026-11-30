@@ -36,3 +36,8 @@ export function presenterMontant(
 
   return new Intl.NumberFormat('fr-FR', options).format(montant)
 }
+
+export function buildWhatsAppLink(message: string) {
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+}

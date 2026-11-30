@@ -5,46 +5,37 @@ import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 
-const LIBRARY_ID = process.env.NEXT_PUBLIC_BUNNY_LIBRARY_ID!
-const CDN_HOST = process.env.NEXT_PUBLIC_BUNNY_CDN_HOST!
-
 type Video = {
   id: string
   title?: string
-  bunnyId: string
+  /** URL du MP4 dans la médiathèque WordPress */
+  link: string
+  /** (Optionnel) URL d'une image de couverture envoyée aussi dans WordPress */
   thumbnail?: string
 }
 
 const videos: Video[] = [
   {
     id: '1',
-    bunnyId: '3cac2ae5-74ca-418c-98bd-5019cc2e5afc',
+    link: 'https://api.americansbeautycenter.com/wp-content/uploads/2026/11/snaptik_7703562268335738132_v3-1.mp4',
   },
   {
     id: '2',
-    bunnyId: 'f61212b4-7a32-415c-ae75-80b8048506d1',
+    link: 'https://api.americansbeautycenter.com/wp-content/uploads/2026/11/snaptik_7704986200184081684_v3-1.mp4',
   },
   {
     id: '3',
-    bunnyId: '8ba8a421-51aa-4ca6-a2a6-255b8523d6a5',
+    link: 'https://api.americansbeautycenter.com/wp-content/uploads/2026/11/snaptik_7706580715965517077_v3-1-1.mp4',
   },
   {
     id: '4',
-    bunnyId: 'e2e6be96-f820-424e-a743-8fe8105242db',
+    link: 'https://api.americansbeautycenter.com/wp-content/uploads/2026/11/snaptik_7706580715965517077_v3-2.mp4',
   },
   {
     id: '5',
-    bunnyId: '8f40c15a-afe5-48bd-b44d-ca5d4dab8f20',
+    link: 'https://api.americansbeautycenter.com/wp-content/uploads/2026/11/snaptik_7705133096953285908_v3-1.mp4',
   },
 ]
-
-function getEmbedUrl(video: Video) {
-  return `https://iframe.mediadelivery.net/embed/${LIBRARY_ID}/${video.bunnyId}?autoplay=true&preload=true&responsive=true`
-}
-
-function getThumbnail(video: Video) {
-  return video.thumbnail ?? `https://${CDN_HOST}/${video.bunnyId}/thumbnail.jpg`
-}
 
 export function HealthVideos() {
   const [active, setActive] = React.useState<Video | null>(null)
@@ -98,16 +89,29 @@ export function HealthVideos() {
             className='group shrink-0 snap-start basis-[75%] sm:basis-[45%] md:basis-[31%] lg:basis-[calc(25%-12px)] rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden text-left transition-shadow duration-300 hover:shadow-lg'
           >
             <div className='relative aspect-[3/4] overflow-hidden bg-muted'>
-              <Image
-                src={getThumbnail(video)}
-                alt={video?.title ?? 'Video thumbnail'}
-                fill
-                unoptimized
-                priority={index < 2}
-                sizes='(min-width: 1024px) 25vw, (min-width: 768px) 31vw, 75vw'
-                className='object-cover pointer-events-none'
-                draggable={false}
-              />
+              {video.thumbnail ? (
+                <Image
+                  src={video.thumbnail}
+                  alt={video.title ?? 'Miniature de la vidéo'}
+                  fill
+                  unoptimized
+                  priority={index < 2}
+                  sizes='(min-width: 1024px) 25vw, (min-width: 768px) 31vw, 75vw'
+                  className='object-cover pointer-events-none'
+                  draggable={false}
+                />
+              ) : (
+                // Sans miniature : on affiche une image de la vidéo (0,5 s) ;
+                // preload="metadata" ne télécharge que le début du fichier
+                <video
+                  src={`${video.link}#t=0.5`}
+                  preload='metadata'
+                  muted
+                  playsInline
+                  tabIndex={-1}
+                  className='absolute inset-0 h-full w-full object-cover pointer-events-none'
+                />
+              )}
               <div className='absolute inset-0 bg-black/30 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity'>
                 <div className='w-16 h-16 rounded-full bg-white/90 flex items-center justify-center'>
                   <Play
@@ -123,15 +127,20 @@ export function HealthVideos() {
 
       <Dialog open={!!active} onOpenChange={(open) => !open && setActive(null)}>
         <DialogContent className='max-w-sm p-0 overflow-hidden bg-black border-0'>
-          <DialogTitle className='sr-only'>{active?.title}</DialogTitle>
+          <DialogTitle className='sr-only'>
+            {active?.title ?? 'Vidéo explicative'}
+          </DialogTitle>
           {active && (
             <div className='aspect-[9/16] w-full'>
-              <iframe
-                src={getEmbedUrl(active)}
-                title={active.title}
-                className='h-full w-full'
-                allow='autoplay; encrypted-media; picture-in-picture'
-                allowFullScreen
+              <video
+                key={active.id}
+                src={active.link}
+                poster={active.thumbnail}
+                controls
+                autoPlay
+                playsInline
+                preload='auto'
+                className='h-full w-full object-contain bg-black'
               />
             </div>
           )}
