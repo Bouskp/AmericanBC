@@ -8,6 +8,7 @@ import { ProductGrid } from '@/components/ProductGrid'
 import SortSelect from '@/components/SortSelect'
 import { Metadata } from 'next'
 import Pagination from '@/components/Pagination'
+import { decodeHtml } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -104,7 +105,7 @@ export default async function Page({
       <div className='border-b pb-6 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4'>
         <div className='space-y-1'>
           <h1 className='text-2xl md:text-4xl font-bold tracking-tight text-brand-red dark:text-zinc-20 uppercase '>
-            {category.name}
+            {decodeHtml(category.name)}
           </h1>
         </div>
       </div>

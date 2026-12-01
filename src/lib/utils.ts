@@ -41,3 +41,25 @@ export function buildWhatsAppLink(message: string) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }
+
+const NAMED: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+}
+
+export function decodeHtml(str: string): string {
+  return str.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, e: string) => {
+    if (e[0] === '#') {
+      const code =
+        e[1].toLowerCase() === 'x'
+          ? parseInt(e.slice(2), 16)
+          : parseInt(e.slice(1), 10)
+      return String.fromCodePoint(code)
+    }
+    return NAMED[e.toLowerCase()] ?? match
+  })
+}

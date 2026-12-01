@@ -8,6 +8,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import Marquee from '@/components/Marquee'
+import PromoPopup from '@/components/PromoPopUp'
 
 const notoSans = Noto_Sans({
   subsets: ['latin', 'latin-ext'],
@@ -56,6 +57,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </CartProvider>
+        <PromoPopup />
         <WhatsAppButton />
         <Analytics />
         <SpeedInsights />

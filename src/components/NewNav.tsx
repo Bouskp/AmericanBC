@@ -14,7 +14,7 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
-import { mainLinks } from '@/lib/utils'
+import { decodeHtml, mainLinks } from '@/lib/utils'
 import {
   Sheet,
   SheetContent,

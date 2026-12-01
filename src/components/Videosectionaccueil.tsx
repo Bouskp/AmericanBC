@@ -8,9 +8,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 type Video = {
   id: string
   title?: string
-  /** URL du MP4 dans la médiathèque WordPress */
   link: string
-  /** (Optionnel) URL d'une image de couverture envoyée aussi dans WordPress */
   thumbnail?: string
 }
 

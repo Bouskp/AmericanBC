@@ -56,7 +56,7 @@ export default function MobileFilters({
 
           <SheetContent
             side='bottom'
-            className='max-h-[85vh] overflow-y-auto rounded-t-3xl px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            className='max-h-[85vh] overflow-y-auto rounded-t-3xl px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-brand-cream'
           >
             <SheetHeader className='mb-5 flex-row items-center justify-between space-y-0 border-b border-gray-200 pb-4 text-left'>
               <SheetTitle className='text-base font-bold uppercase tracking-[0.12em]'>

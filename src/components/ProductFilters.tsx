@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { Check } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn, decodeHtml } from '@/lib/utils'
 
 interface Term {
   id: number
@@ -73,7 +73,7 @@ function FilterGroup({
 }) {
   return (
     <div>
-      <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.12em] text-white'>
+      <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.12em] text-secondary'>
         {title}
       </h3>
 
@@ -121,7 +121,7 @@ function FilterButton({
         'group flex w-full items-center gap-3 rounded-lg border-l-4 px-3 py-2.5 text-left text-sm transition-colors',
         active
           ? 'border-brand-red bg-brand-red/10 font-semibold text-brand-red'
-          : 'border-transparent text-white',
+          : 'border-transparent text-primary hover:bg-black/5',
       )}
     >
       {/* Pastille : coche rouge si sélectionné, cercle vide sinon */}
@@ -131,19 +131,19 @@ function FilterButton({
           'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
           active
             ? 'border-brand-red bg-brand-red text-white'
-            : 'border-white/50 bg-transparent text-transparent group-hover:border-white/70',
+            : 'border-gray-300 group-hover:border-brand-red/60',
         )}
       >
         {active && <Check className='h-3 w-3' strokeWidth={3} />}
       </span>
 
-      <span className='flex-1 truncate'>{label}</span>
+      <span className='flex-1 truncate'>{decodeHtml(label)}</span>
 
       {count !== undefined && (
         <span
           className={cn(
             'rounded-full px-2 py-0.5 text-xs tabular-nums',
-            active ? 'bg-brand-red text-white' : 'bg-white/20 text-white',
+            active ? 'bg-brand-red text-white' : 'bg-black/5 text-secondary',
           )}
         >
           {count}

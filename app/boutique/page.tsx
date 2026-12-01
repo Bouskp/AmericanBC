@@ -14,6 +14,7 @@ import {
   getProductByBrandPagination,
 } from '../../types/wooCommerceApi'
 import Loading from './loading'
+import { decodeHtml } from '@/lib/utils'
 
 const PER_PAGE = 30
 const BASE_PATH = '/boutique'
@@ -43,9 +44,9 @@ export async function generateMetadata({
   const query = qs.toString()
 
   return {
-    title: page > 1 ? `${name} – Page ${page}` : name,
+    title: page > 1 ? `${decodeHtml(name)} – Page ${page}` : decodeHtml(name),
     description: `Découvrez notre sélection ${
-      category || brand ? `« ${name} »` : 'de produits'
+      category || brand ? `« ${decodeHtml(name)} »` : 'de produits'
     } avec livraison rapide à Abidjan et paiement à la livraison.`,
     alternates: { canonical: `${BASE_PATH}${query ? `?${query}` : ''}` },
   }
@@ -84,7 +85,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
       {/* ─── En-tête ─── */}
       <header className='mb-6 md:mb-12 border-b border-gray-200 pb-5 md:pb-8'>
         <h1 className='font-serif text-2xl md:text-5xl font-bold text-brand-red tracking-wide uppercase'>
-          {currentTitle}
+          {decodeHtml(currentTitle)}
         </h1>
 
         {/* Compteur + pastille : desktop uniquement */}
@@ -101,7 +102,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
               href={BASE_PATH}
               className='mt-4 inline-flex items-center gap-2 rounded-full border border-brand-red/30 bg-brand-red/5 px-4 py-1.5 text-sm font-medium text-brand-red transition-colors hover:bg-brand-red hover:text-white'
             >
-              {currentTitle}
+              {decodeHtml(currentTitle)}
               <X className='h-4 w-4' aria-hidden />
               <span className='sr-only'>Effacer le filtre</span>
             </Link>
