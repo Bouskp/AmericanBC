@@ -117,6 +117,8 @@ export function RelatedProducts({ products }: { products: RelatedProduct[] }) {
               slug={product.slug}
               imageUrl={product.images?.[0]?.src ?? ''}
               inStock={product.stock_status === 'instock'}
+              regularPrice={product.regular_price}
+              onSale={product.on_sale === true}
             />
           ))}
         </div>

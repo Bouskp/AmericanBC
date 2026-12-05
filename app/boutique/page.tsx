@@ -140,6 +140,8 @@ export default async function ProductsPage({ searchParams }: PageProps) {
                 id: p.id.toString(),
                 images: p.images.map((img) => img.src),
                 inStock: p.stock_status === 'instock',
+                onSale: p.on_sale === true,
+                regularPrice: p.regular_price,
               }))}
             />
           ) : (

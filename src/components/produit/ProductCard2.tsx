@@ -14,6 +14,8 @@ interface ProductCardProps {
   imageUrl: string
   category?: string
   inStock?: boolean
+  regularPrice?: string
+  onSale?: boolean
 }
 
 export function ProductCard2({
@@ -24,8 +26,16 @@ export function ProductCard2({
   imageUrl,
   category,
   inStock = true,
+  onSale = false,
+  regularPrice,
 }: ProductCardProps) {
+  console.log(regularPrice)
+
   const addItem = useCartStore((state) => state.addItem)
+  const current = Number(price)
+  const regular = Number(regularPrice)
+  const hasDiscount = onSale && regular > current
+  const percent = hasDiscount ? Math.round((1 - current / regular) * 100) : 0
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault() // Évite de déclencher le lien de la carte lors du clic sur le bouton
@@ -68,6 +78,13 @@ export function ProductCard2({
           </span>
         )}
 
+        {/* Badge de promotion */}
+        {hasDiscount && inStock && (
+          <span className='absolute right-2 top-2 bg-brand-red-dark px-2 py-1 text-[11px] font-sans font-medium tracking-wider text-white'>
+            -{percent}%
+          </span>
+        )}
+
         {/* BOUTON D'AJOUT (desktop) */}
         <div className='absolute inset-x-3 bottom-3 hidden md:block'>
           <Button
@@ -98,28 +115,17 @@ export function ProductCard2({
         </div>
 
         {/* Prix et bouton d'action mobile */}
-        <div className='flex items-center justify-between mt-1 py-2'>
-          <div
-            className={`font-sans text-xs md:text-base font-bold ${
-              inStock ? 'text-brand-red-dark' : 'text-gray-400'
-            }`}
+        <div className='flex flex-col md:flex-row md:items-baseline md:gap-2'>
+          <span
+            className={`font-sans text-xs md:text-base font-bold ${inStock ? 'text-brand-red-dark' : 'text-gray-400'}`}
           >
-            {Number(price).toLocaleString()} FCFA
-          </div>
-
-          {/* Bouton mobile uniquement */}
-          <button
-            onClick={handleAddToCart}
-            disabled={!inStock}
-            aria-label={inStock ? 'Ajouter au panier' : 'Produit indisponible'}
-            className='md:hidden h-7 w-7 flex items-center justify-center border border-gray-200 rounded-none text-black active:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed'
-          >
-            {inStock ? (
-              <ShoppingCart className='h-4 w-4' strokeWidth={2.5} />
-            ) : (
-              <Ban className='h-4 w-4' />
-            )}
-          </button>
+            {current.toLocaleString()} FCFA
+          </span>
+          {hasDiscount && inStock && (
+            <span className='font-sans text-[11px] md:text-sm text-gray-400 line-through'>
+              {regular.toLocaleString()} FCFA
+            </span>
+          )}
         </div>
       </div>
     </div>

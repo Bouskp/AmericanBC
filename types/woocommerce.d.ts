@@ -43,6 +43,8 @@ export interface WooCommerceProduct {
   actifs_cles: string
   utilisation: string
   stock_status: 'instock' | 'outofstock' | 'onbackorder'
+  on_sale: boolean
+  regular_price: string
 }
 
 interface WooCommerceTaxonomy {

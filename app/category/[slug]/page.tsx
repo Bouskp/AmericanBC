@@ -128,6 +128,8 @@ export default async function Page({
                     imageAlt: p.name,
                     images: p.images.map((im) => im.src),
                     inStock: p.stock_status === 'instock',
+                    onSale: p.on_sale === true,
+                    regularPrice: p.regular_price,
                   }))
                 : []
             }
